@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+body {
+  @apply p-1 bg-gray-200 mx-auto
+}
+
+.form-input {
+  @apply py-2 px-4 border bg-white border-gray-300 rounded focus:border-[#5a78f0] shadow-sm;
+}
