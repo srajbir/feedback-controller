@@ -5,15 +5,20 @@ import ModelComponent from "./ModelComponent";
 import { useState } from "react";
 
 export default function FeedbackListItem({ feedback }) {
+    // state to manage visibility of the delete confirmation model of feedback item
     const [isModelOpen, setIsModelOpen] = useState(false);
+    // Redux dispatch function to dispatch removeFeedback action
     const dispatch = useDispatch();
+    // Handler function to delete the feedback item
     const handleDelete = () => {
         dispatch(removeFeedback(feedback.id));
+        // Close the model after deletion
         setIsModelOpen(false);
     };
     
     return (
         <div className="bg-white p-4 rounded-md shadow-md hover:shadow-lg transition-all duration-300 mb-4">
+            {/* Delete button to open the confirmation model */}
             <button type="button" onClick={() => (setIsModelOpen(true))} className="relative top-2 right-0 float-right">
                 <img src={binIcon} alt="Remove" className="w-5 h-5 cursor-pointer" />
             </button>
@@ -27,6 +32,7 @@ export default function FeedbackListItem({ feedback }) {
 
             <p className="mt-2 text-gray-800">{feedback.message}</p>
 
+            {/* Custom Modal Component for delete confirmation */}
             <ModelComponent 
                 isOpen={isModelOpen}
                 message="Are you sure you want to delete this feedback?"

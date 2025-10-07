@@ -1,4 +1,5 @@
 export default function ModelComponent({ isOpen, message, onConfirm, onCancel }) {
+    // If not open, return null to not render anything
     if (!isOpen) return null;
     return (
         <div className="bg-black/50 fixed inset-0 flex items-center justify-center z-50">
